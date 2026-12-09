@@ -92,7 +92,8 @@ breakage, P2 for a material normal-priority defect, P3 for a limited lower-prior
 conditions that bound impact. Do not escalate based on an imagined environment or downgrade a
 source-confirmed rule violation merely because it does not crash.
 
-Report commands/selectors, snapshot/version, relevant input/fixture, exit/result and test counts
-concisely enough to rerun. Include material failures, exclusions and unavailable checks. Avoid
+Record enough detail for another reviewer to rerun each check, including commands/selectors,
+snapshot/version, relevant input/fixture, exit/result and test counts.
+Include material failures, exclusions and unavailable checks. Avoid
 invented completeness percentages. Confirmed blockers and incomplete evidence can coexist;
 “no confirmed findings” describes discovered defects, not merge readiness or exhaustive coverage.

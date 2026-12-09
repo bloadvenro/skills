@@ -39,10 +39,16 @@ answer is substantial. The HTML-specific authoring structure is defined in
 
 ## Explain code review findings
 
-In a final human-facing Markdown code review, keep all technical findings and their supporting
-details together. After the last finding (below the whole table if one is used), place a single
-Markdown thematic break (`---` on its own line, with a blank line on each side). Below it, give
-one brief impact explanation per finding in the same order. Reuse finding titles when they help
+In a human-facing code review summary, including an explicitly requested HTML review, start with
+the practical result. Present confirmed findings in order of assigned priority, highest first
+(P0, P1, P2, P3). Follow any explicitly requested format or order. Show actionable open risks
+distinctly, including when the review found no confirmed issue. Preserve the review's
+classifications and priority assignments.
+
+In a final Markdown code review, keep all technical findings and their supporting details
+together. After the last finding (below the whole table if one is used), place a single Markdown
+thematic break (`---` on its own line, with a blank line on each side). Below it, give one brief
+impact explanation per finding in the displayed order. Reuse titles or identifiers when they help
 readers match the explanations to the findings.
 
 In each individual PR/MR finding comment, put the break and the corresponding explanation

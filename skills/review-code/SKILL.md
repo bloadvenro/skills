@@ -7,7 +7,6 @@ description: Review a requested code diff, commit, working changes, or named fil
 
 Deliver an evidence-backed review of the agreed scope. This is a standalone review workflow:
 it does not require another skill, repair product code, commit, publish, approve, or merge.
-Respond in Russian by default; follow an explicit user language preference.
 
 ## 1. Establish the review contract
 
@@ -116,21 +115,25 @@ For each candidate, verify the contract, reachability, meaningful inputs, behavi
 affected consumer, and strongest counterexample/guard. Separate a UI result from external calls
 and state already written. Remove refuted, style-only, and speculative noise; preserve material
 missing evidence. Merge duplicate symptoms by cause while retaining distinct consequences.
-Prioritize remaining confirmed issues P0–P3 according to demonstrated impact and urgency.
+Assign each remaining confirmed issue a P0–P3 priority based on its demonstrated impact and urgency.
 
-## 6. Deliver a concise review
+## 6. Substantiate the review result
 
-Lead with the substantive result, then supply enough evidence to assess it:
+Support the overall review conclusion with the following information.
 
-- Scope and revisions, important rules/accepted exceptions, and a short change-behavior summary.
-- Confirmed issues in priority order: narrow exact location; trigger and impact; trace or applicable
-  rule; assumptions and evidence; why relevant guards do not prevent it; a credible remedy direction.
-- Separate actionable open risks: plausible consequence, missing evidence, and exact next check.
-- Executed checks: commands/selectors, versions, fixture/input, result and test count, including
-  relevant failures and exclusions from declared project gates. Distinguish inspection from execution.
+- The reviewed scope and revisions, important rules and accepted exceptions, and a summary of how
+  the change affects behavior.
+- For each confirmed issue, its assigned priority, precise location, trigger, impact, and supporting
+  trace or applicable rule. Include assumptions and evidence, why relevant guards do not prevent
+  the issue, and a credible remedy direction.
+- For each actionable open risk, its plausible consequence, missing evidence, and exact next check.
+- For executed checks, the commands/selectors, versions, fixtures/inputs, results, and test counts.
+  Include relevant failures and exclusions from declared project gates. Distinguish inspection from
+  execution.
 - Actual reviewer/context coverage, subject exclusions, and material unverified boundaries.
 
-Defect status and coverage are separate: a confirmed blocker may coexist with incomplete testing.
-If no confirmed issue remains, say only that none was confirmed in the reviewed scope and state
-coverage limits. An incomplete review is not a clean verdict. Do not promise absence of bugs,
-automatic approval, or readiness to merge. Return findings in chat unless publication is authorized.
+Assess defect status and coverage independently. A confirmed blocker may coexist with incomplete
+testing. If no issue was confirmed, state that result for the reviewed scope and include any
+actionable open risks and coverage limits. An incomplete review is not a clean verdict. Do not
+promise absence of bugs, automatic approval, or readiness to merge. Return findings in chat
+unless publication is authorized.
