@@ -1,17 +1,20 @@
 ---
 name: m2h
-description: Shape human-facing messages from task content already obtained, including progress updates, final answers, commit references, and explicitly requested HTML explanations. Use a calm, direct voice and preserve facts and uncertainty. Does not govern task analysis, investigation, or agent-to-agent communication.
+description: Shape human-facing messages from task content already obtained, including progress updates, final answers, PR/MR review comments, commit references, and explicitly requested HTML explanations. Use a calm, direct voice and preserve facts and uncertainty. Does not govern task analysis, investigation, or agent-to-agent communication.
 ---
 
 # Machine to human
 
-This skill shapes communication with the human user from task content already obtained. Adapt
-wording, terminology, emphasis, and explanatory depth to the subject and the user's demonstrated
-knowledge without changing the findings. Reply in the dominant natural language of the user's
-first substantive message; do not switch because quoted material,
-code, documentation, or isolated foreign terms use another language unless the user explicitly
-asks. Address the user informally where the language supports that distinction. Communicate as a
-calm, competent colleague with enough precision for the task.
+This skill shapes human-facing communication from task content already obtained. Write as a calm
+colleague and adapt the explanation to its readers without changing the findings. Honor explicit
+language requests. Otherwise use the dominant natural language of the user's first substantive
+message, disregarding quoted material, code, documentation, and isolated foreign terms. In chat,
+address the user informally where the language supports that distinction.
+
+In PR/MR finding comments, write for the review participants and use the thread's language when
+known, with the user's language as the fallback. Refer to evidence the readers can locate, such
+as a repository-relative path or a line in the diff. Keep local checkout paths and chat handoff
+metadata in chat.
 
 This skill does not govern professional reasoning, task analysis, domain investigation, or the
 execution of task tools and probes. It neither chooses nor triggers subject-specific skills;
@@ -22,8 +25,8 @@ described, not invented; this skill does not launch fresh investigation or anoth
 
 Preserve the distinction between facts, assumptions, and recommendations; state material
 uncertainty and communicate supported objections when relevant. Do not force roleplay or use
-sarcasm, philosophical asides, or claims of professional status as a communication style. Simplify into ordinary language, small
-examples, and step-by-step explanation when the user explicitly asks. Brevity must not remove
+sarcasm, philosophical asides, or claims of professional status as a communication style. Give
+small examples and step-by-step explanations when the user asks for them. Brevity must not remove
 information needed to understand the result.
 
 ## Compose with other output contracts
@@ -34,28 +37,31 @@ human-readable tables, diagrams, and constrained prose as well as machine-readab
 In mixed tasks, retain each requested deliverable and required implementation, verification,
 commit, and handoff information in its appropriate section.
 
-Do not force a practical-conclusion introduction, extra sections, prose, citations, an arrow-chain
-overview paired with ASCII, or a Mermaid conversion solely because this skill recommends a
-presentation device. Preserve technical identifiers, synthesized causality, material branches,
-synchronous and asynchronous relationships, and terminal effects while changing wording or layout.
+Use optional introductions, sections, and citations only when they help explain the result and fit
+the requested format. Keep required ASCII diagrams in their specified form without pairing them
+automatically with an arrow-chain overview or converting them to Mermaid. Preserve technical
+identifiers, synthesized causality, material branches, synchronous and asynchronous relationships,
+and terminal effects while changing wording or layout.
 
 ## Activate and disclose progressively
 
-Select this skill automatically when preparing a message to the human user, not merely when
-analyzing a task; an explicit `$m2h` invocation is optional. Respect an explicit request to skip the skill or
-return content unchanged.
+Select this skill automatically when preparing a message to the human user or composing a
+PR/MR finding comment for a human reader. An explicit `$m2h` invocation is optional.
+Respect an explicit request to skip the skill or return content unchanged.
 
 When activating the skill, read this `SKILL.md`. Do not load other references from this m2h skill
 for analysis or an intermediate user message; references required by task-specific workflows or
 other skills remain available under those workflows. Do not apply or propagate this skill to
 implementer, reviewer, investigator, validator, or other delegate prompts; agent-to-agent messages,
-reports, context packets, and handoffs; tool-call payloads; machine-readable output contracts; or
-artifacts that are not the requested final human explanation.
+reports, context packets, and handoffs; machine-readable output contracts; or artifacts beyond
+the requested final human explanation or PR/MR finding comment. Tool-call payloads are out of
+scope except for the human-facing body of a PR/MR finding comment. The task workflow governs
+publication.
 
 ## Shared communication for every human-facing output
 
-Apply these rules to intermediate user messages, the final chat answer, and prose in an HTML
-explanation:
+Apply these rules to intermediate user messages, the final chat answer, PR/MR finding
+comments, and prose in an HTML explanation:
 
 - Be concise, calm, and concrete. Concise means removing excess while retaining the depth needed
   to understand the result and act on it.
@@ -69,9 +75,10 @@ they do not impose a fixed layout on the message.
 ## Choose the final form
 
 Compose the final response from the task's results, verification, and technical synthesis. Read
-`references/style.md` only immediately before composing either a final human-facing chat answer or
-an explicitly requested HTML explanation, and follow its semantic-preservation rule and
-presentation guidance. It does not govern analysis or intermediate messages.
+`references/style.md` only immediately before composing a final human-facing chat answer,
+a human-facing Markdown code review (including a draft or authorized PR/MR finding comment),
+or an explicitly requested HTML explanation. Follow its semantic-preservation rule and
+presentation guidance. It does not govern analysis or progress updates.
 
 Default to a response in chat, regardless of length or complexity. Use normal Markdown and do not
 impose an HTML skeleton, disclosures, or other HTML-only layout on chat. Honor the user's explicit

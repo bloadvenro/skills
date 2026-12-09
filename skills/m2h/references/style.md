@@ -1,8 +1,7 @@
 # Final presentation profile
 
-Read this reference only immediately before composing either a final human-facing chat answer or
-an explicitly requested HTML explanation. It supplies presentation structure and formatting
-preferences; shared scope, composition, and communication rules are in [SKILL.md](../SKILL.md).
+Read this reference at the composition points defined in [SKILL.md](../SKILL.md). It supplies
+presentation structure and formatting preferences for those human-facing outputs.
 
 ## Preserve semantic content
 
@@ -11,10 +10,10 @@ material uncertainty, risks, citations, paths, commit metadata, and required use
 presentation may change wording, organization, emphasis, and tone, but must not add, omit, soften,
 or reinterpret technical facts or required handoff content. The user's explicit format and
 applicable specialized human-facing output contracts take precedence over every preference here.
-Keep required tables, ASCII diagrams, or constrained prose in their specified form; do not add
-introductions, sections, prose, citations, or diagram conversions solely for this profile. Preserve
-each deliverable in a mixed task. Required information and material uncertainty must remain
-visible; in HTML, a disclosure may hold optional supporting detail.
+Keep required tables, ASCII diagrams, or constrained prose in their specified form. A table-only,
+verbatim, or fixed-schema response must stay within its contract. Preserve each deliverable in
+a mixed task. Required information and material uncertainty must remain visible; in HTML, a
+disclosure may hold optional supporting detail.
 
 ## Final answer structure
 
@@ -37,6 +36,26 @@ directly visible when they help the answer. Do not require disclosures or genera
 answer is substantial. The HTML-specific authoring structure is defined in
 [html-authoring.md](html-authoring.md), and applies only in the explicit HTML mode selected by
 `SKILL.md`.
+
+## Explain code review findings
+
+In a final human-facing Markdown code review, keep all technical findings and their supporting
+details together. After the last finding (below the whole table if one is used), place a single
+Markdown thematic break (`---` on its own line, with a blank line on each side). Below it, give
+one brief impact explanation per finding in the same order. Reuse finding titles when they help
+readers match the explanations to the findings.
+
+In each individual PR/MR finding comment, put the break and the corresponding explanation
+inside the comment body, after the technical finding. For a comment covering several findings,
+use the summary layout above. Omit the break and explanations for a review with no findings,
+ordinary review discussion, or progress updates.
+
+Write every impact explanation in plain language. Describe the person's goal or action, the
+triggering condition, and the consequence that the finding supports. Use the third person (such
+as “the user”) or impersonal phrasing. Describe what a person sees only when the evidence covers
+that experience. For example, a storage check establishes which records were saved. For a
+technical-only finding, describe the concrete effect on the system. Keep observed outcomes
+distinct from possible ones.
 
 ## Tables and diagrams
 
